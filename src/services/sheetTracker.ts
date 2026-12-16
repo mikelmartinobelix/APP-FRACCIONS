@@ -8,9 +8,11 @@ export const SHEET_WEBHOOK_URL =
 
 export type CourseLevel = '1r ESO' | '2n ESO' | '3r ESO' | '4t ESO';
 export type ClassGroup = 'A' | 'B' | 'C';
+export type IdentifierMode = 'name' | 'code';
 
 export interface StudentSession {
   name: string;
+  identifierMode?: IdentifierMode;
   course: CourseLevel;
   classGroup: ClassGroup;
 }
@@ -26,6 +28,7 @@ export async function recordStudentLogin(session: StudentSession): Promise<void>
   await postToSheet({
     event: 'login',
     name: session.name,
+    identifierMode: session.identifierMode ?? 'name',
     course: session.course,
     classGroup: session.classGroup,
     summary: 'Sessió iniciada',
@@ -46,6 +49,7 @@ export async function recordExerciseCompletion(
   await postToSheet({
     event: 'exercise',
     name: session.name,
+    identifierMode: session.identifierMode ?? 'name',
     course: session.course,
     classGroup: session.classGroup,
     exerciseType: TYPE_LABELS_CA[details.exerciseType],

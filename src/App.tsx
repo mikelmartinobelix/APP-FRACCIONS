@@ -510,7 +510,9 @@ export default function App() {
               <div className="rounded-xl border border-slate-200 bg-white px-5 py-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-slate-900 truncate">
-                    {studentSession.name}
+                    {studentSession.identifierMode === 'code'
+                      ? `Codi ${studentSession.name}`
+                      : studentSession.name}
                   </div>
                   <div className="text-xs text-slate-500 truncate">
                     {studentSession.course} · Classe {studentSession.classGroup}
